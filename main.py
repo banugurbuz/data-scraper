@@ -5,9 +5,13 @@ url = "https://books.toscrape.com/"
 
 response = requests.get(url)
 
-soup = BeautifulSoup(response.text, "html.parser")
+soup = BeautifulSoup(response.content, "html.parser")
 
-first_book = soup.select_one("article.product_pod h3 a")
+books = soup.select("article.product_pod")
 
-print(first_book["title"])
+for book in books:
+    title = book.select_one("h3 a")["title"]
+    price = book.select_one("p.price_color").text
+
+    print(title, price)
 
