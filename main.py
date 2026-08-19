@@ -9,6 +9,8 @@ soup = BeautifulSoup(response.content, "html.parser")
 
 books = soup.select("article.product_pod")
 
+book_data_list = []
+
 for book in books:
     title = book.select_one("h3 a")["title"]
     price = book.select_one("p.price_color").text
@@ -16,5 +18,14 @@ for book in books:
 
     rating_element = book.select_one("p.star-rating")
     rating = rating_element["class"][1]
+
+    book_data = {
+        "title": title,
+        "price": price,
+        "availability": availability,
+        "rating": rating
+    }
+
+    book_data_list.append(book_data)
     
-    print(title, price, availability, rating)
+print(book_data_list)
